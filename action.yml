@@ -1,39 +1,38 @@
 name: Authorized Contributors
 author: Riad Krim
-description: |-
-  A Github action that checks commits against authorized contributors
+description: Check that commits come from authorized contributors
 
 inputs:
-  base_branch:
-    description: Git base branch to compare with
+  contributors_file:
+    description: List of authorized contributors, one "Name <email>" per line, read from the base commit
     required: false
-    default: "main"
+    default: "CONTRIBUTORS"
 
-  head_branch:
-    description: Git head branch to compare with
+  contributors_mapping_file:
+    description: Git mailmap file that links other names and emails to a contributor, read from the base commit
     required: false
-    default: "main"
+    default: ".mailmap"
 
   check_author:
-    description: checkAuthor
+    description: Check the author of each commit
     required: false
     default: "true"
 
   check_committer:
-    description: checkCommitter
+    description: Check the committer of each commit
     required: false
     default: "false"
 
-  contributors_file:
-    description: authorized Contributors
-    required: true
-    default: "CONTRIBUTORS"
-
-  contributors_mapping_file:
-    description: .mailmap
+  base:
+    description: Branch, tag or commit to compare with. Found from the event when empty
     required: false
-    default: ".mailmap"
+    default: ""
+
+  head:
+    description: Branch, tag or commit to check. Found from the event when empty
+    required: false
+    default: ""
 
 runs:
-  using: node20
-  main: action/index.js
+  using: node24
+  main: src/main.js
