@@ -2,19 +2,27 @@ name: Test
 
 on:
   push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-            node-version: 20
-      - uses: ./
-      - uses: ./
+          node-version: 24
+      - run: npm test
+
+  contributors:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
         with:
-          check_author: true
-          check_committer: true
-          contributors_file: "contributors_file"
-          contributors_mapping_file: "contributors_mapping_file"
+          fetch-depth: 0
+      - uses: ./
